@@ -98,12 +98,12 @@ class BlanketOrderWizard(models.TransientModel):
             "analytic_distribution": line.analytic_distribution,
             "product_id": line.product_id.id,
             "name": line.product_id.name,
-            "product_uom": line.product_uom.id,
+            "product_uom_id": line.product_uom.id,
             "sequence": line.blanket_line_id.sequence,
             "price_unit": line.blanket_line_id.price_unit,
             "blanket_order_line": line.blanket_line_id.id,
             "product_uom_qty": line.qty,
-            "tax_id": [fields.Command.set(line.taxes_id.ids)],
+            "tax_ids": [fields.Command.set(line.taxes_id.ids)],
         }
 
     def _prepare_so_vals(
@@ -196,7 +196,7 @@ class BlanketOrderWizard(models.TransientModel):
             "domain": [("id", "in", res)],
             "name": _("Sales Orders"),
             "view_type": "form",
-            "view_mode": "tree,form",
+            "view_mode": "list,form",
             "res_model": "sale.order",
             "context": {"from_sale_order": True},
             "type": "ir.actions.act_window",

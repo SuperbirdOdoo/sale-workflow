@@ -651,7 +651,7 @@ class BlanketOrderLine(models.Model):
         "sale_lines.order_id.state",
         "sale_lines.blanket_order_line",
         "sale_lines.product_uom_qty",
-        "sale_lines.product_uom",
+        "sale_lines.product_uom_id",
         "sale_lines.qty_delivered",
         "sale_lines.qty_invoiced",
         "original_uom_qty",
@@ -661,17 +661,17 @@ class BlanketOrderLine(models.Model):
         for line in self:
             sale_lines = line.sale_lines
             line.ordered_uom_qty = sum(
-                sl.product_uom._compute_quantity(sl.product_uom_qty, line.product_uom)
+                sl.product_uom_id._compute_quantity(sl.product_uom_qty, line.product_uom)
                 for sl in sale_lines
                 if sl.order_id.state != "cancel" and sl.product_id == line.product_id
             )
             line.invoiced_uom_qty = sum(
-                sl.product_uom._compute_quantity(sl.qty_invoiced, line.product_uom)
+                sl.product_uom_id._compute_quantity(sl.qty_invoiced, line.product_uom)
                 for sl in sale_lines
                 if sl.order_id.state != "cancel" and sl.product_id == line.product_id
             )
             line.delivered_uom_qty = sum(
-                sl.product_uom._compute_quantity(sl.qty_delivered, line.product_uom)
+                sl.product_uom_id._compute_quantity(sl.qty_delivered, line.product_uom)
                 for sl in sale_lines
                 if sl.order_id.state != "cancel" and sl.product_id == line.product_id
             )
