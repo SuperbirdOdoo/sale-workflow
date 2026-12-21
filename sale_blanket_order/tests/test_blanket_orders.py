@@ -320,7 +320,7 @@ class TestSaleBlanketOrders(common.TransactionCase):
                     fields.Command.create(
                         {
                             "product_id": self.product.id,
-                            "product_uom": self.product.uom_id.id,
+                            "product_uom_id": self.product.uom_id.id,
                             "product_uom_qty": 10.0,
                             "price_unit": 30.0,
                         },
@@ -328,7 +328,7 @@ class TestSaleBlanketOrders(common.TransactionCase):
                     fields.Command.create(
                         {
                             "product_id": self.product2.id,
-                            "product_uom": self.product2.uom_id.id,
+                            "product_uom_id": self.product2.uom_id.id,
                             "product_uom_qty": 50.0,
                             "price_unit": 60.0,
                         },
@@ -373,7 +373,7 @@ class TestSaleBlanketOrders(common.TransactionCase):
                     fields.Command.create(
                         {
                             "product_id": self.product.id,
-                            "product_uom": self.product.uom_id.id,
+                            "product_uom_id": self.product.uom_id.id,
                             "product_uom_qty": 12.0,
                             "price_unit": 30.0,
                         },

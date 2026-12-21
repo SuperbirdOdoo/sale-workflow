@@ -90,7 +90,7 @@ class SaleOrderLine(models.Model):
         return filters
 
     def _get_eligible_bo_lines(self):
-        base_qty = self.product_uom._compute_quantity(
+        base_qty = self.product_uom_id._compute_quantity(
             self.product_uom_qty, self.product_id.uom_id
         )
         filters = self._get_eligible_bo_lines_domain(base_qty)
@@ -117,9 +117,9 @@ class SaleOrderLine(models.Model):
             return self.get_assigned_bo_line()
         return
 
-    @api.onchange("product_uom", "product_uom_qty")
+    @api.onchange("product_uom_id", "product_uom_qty")
     def product_uom_change(self):
-        if not self.product_uom or not self.product_id:
+        if not self.product_uom_id or not self.product_id:
             self.price_unit = 0.0
             return
         if self.order_id.pricelist_id and self.order_id.partner_id:
@@ -129,7 +129,7 @@ class SaleOrderLine(models.Model):
                 quantity=self.product_uom_qty,
                 date=self.order_id.date_order,
                 pricelist=self.order_id.pricelist_id.id,
-                uom=self.product_uom.id,
+                uom=self.product_uom_id.id,
                 fiscal_position=self.env.context.get("fiscal_position"),
             )
             self.price_unit = product._get_tax_included_unit_price(
@@ -150,18 +150,18 @@ class SaleOrderLine(models.Model):
         bol = self.blanket_order_line
         if bol:
             self.product_id = bol.product_id
-            if bol.product_uom != self.product_uom:
+            if bol.product_uom != self.product_uom_id:
                 price_unit = bol.product_uom._compute_price(
-                    bol.price_unit, self.product_uom
+                    bol.price_unit, self.product_uom_id
                 )
             else:
                 price_unit = bol.price_unit
             self.price_unit = price_unit
             if bol.taxes_id:
-                self.tax_id = bol.taxes_id
+                self.tax_ids = bol.taxes_id
         else:
-            if not self.tax_id:
-                self._compute_tax_id()
+            if not self.tax_ids:
+                self._compute_tax_ids()
             self.with_context(skip_blanket_find=True).product_uom_change()
 
     @api.constrains("product_id")
