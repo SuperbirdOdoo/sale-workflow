@@ -11,7 +11,7 @@ class StockMove(models.Model):
 
     def _get_new_picking_values(self):
         values = super()._get_new_picking_values()
-        sale = self.group_id.sale_id
+        sale = self.sale_line_id.order_id[:1] or self.reference_ids.sale_ids[:1]
         if sale:
             values["workflow_process_id"] = sale.workflow_process_id.id
         return values
